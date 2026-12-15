@@ -8,7 +8,7 @@
 
 <br><br>
 
-<img src="https://img.shields.io/badge/licencia-por%20definir-ffad62?style=flat-square&labelColor=22252d" alt="Licencia: por definir">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-ffad62?style=flat-square&labelColor=22252d" alt="Licencia: MIT"></a>
 <img src="https://img.shields.io/badge/HTML5-22252d?style=flat-square&logo=html5&logoColor=f07828" alt="HTML5">
 <img src="https://img.shields.io/badge/CSS3-22252d?style=flat-square&logo=css&logoColor=f07828" alt="CSS3">
 <img src="https://img.shields.io/badge/JavaScript-22252d?style=flat-square&logo=javascript&logoColor=f07828" alt="JavaScript">
@@ -210,6 +210,7 @@ Re-Subnetting/
 ├── logo.png       # Logotipo
 ├── favicon.png    # Icono de la pestaña
 ├── .nojekyll      # Publica los archivos tal cual en GitHub Pages
+├── LICENSE        # Licencia MIT
 └── docs/readme/   # Imágenes de este README
 ```
 
@@ -248,7 +249,7 @@ Un «Re:» con serifa en naranja junto a «Subnetting», sobre un tema oscuro de
 
 ## 📜 Licencia
 
-Este proyecto todavía no tiene una licencia definida. Mientras no se agregue un archivo `LICENSE`, el código está protegido por derechos de autor y no se concede permiso para reutilizarlo, aunque puedes usar la app en línea libremente.
+Distribuido bajo la **licencia MIT**: puedes usar, copiar, modificar y compartir el código, también con fines comerciales, siempre que conserves el aviso de copyright y el texto de la licencia. Consulta el archivo [`LICENSE`](LICENSE).
 
 <br>
 
