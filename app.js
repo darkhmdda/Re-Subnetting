@@ -90,7 +90,7 @@ function bitsToMask(bits) {
   const mask = [];
 
   for (let i = 0; i < 4; i++) {
-    mask.push(parseInt(bits.slice(i * 8, i * 8 + 8), 2));
+    mask.push(parseInt(bits.slice(i * 8, i * 8 + 8).join(""), 2));
   }
 
   return mask;
