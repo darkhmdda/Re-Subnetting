@@ -1,114 +1,263 @@
 <div align="center">
-  <img src="logo.png" alt="Re:Subnetting Logo" width="220">
-  <h1>Re:Subnetting</h1>
-  <p><strong>Laboratorio web interactivo para el cálculo, práctica binaria y validación de direccionamiento IPv4 (Classful & CIDR).</strong></p>
 
-  ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-  ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-  ![License](https://img.shields.io/badge/Uso-Académico-f07828?style=for-the-badge)
+<img src="docs/readme/banner.svg" alt="Re:Subnetting — Laboratorio de subnetting IPv4, paso a paso" width="100%">
+
+<br>
+
+<a href="https://darkhmdda.github.io/Re-Subnetting/"><img src="https://img.shields.io/badge/%E2%96%B6%20Abrir%20la%20demo-f07828?style=for-the-badge&labelColor=17191f" alt="Abrir la demo" height="38"></a>
+
+<br><br>
+
+<img src="https://img.shields.io/badge/licencia-por%20definir-ffad62?style=flat-square&labelColor=22252d" alt="Licencia: por definir">
+<img src="https://img.shields.io/badge/HTML5-22252d?style=flat-square&logo=html5&logoColor=f07828" alt="HTML5">
+<img src="https://img.shields.io/badge/CSS3-22252d?style=flat-square&logo=css&logoColor=f07828" alt="CSS3">
+<img src="https://img.shields.io/badge/JavaScript-22252d?style=flat-square&logo=javascript&logoColor=f07828" alt="JavaScript">
+<img src="https://img.shields.io/badge/%E2%9C%93-sin%20instalaci%C3%B3n-22252d?style=flat-square&labelColor=f07828" alt="Sin instalación">
+
+<br><br>
+
+**Re:Subnetting** es un laboratorio web para resolver, practicar y autoevaluar ejercicios de subnetting IPv4 (classful y CIDR).<br>
+Escribe una dirección de red y obtén la clase, las máscaras, los bits, la tabla de subredes y el procedimiento completo.
+
 </div>
 
----
+<br>
 
-## Descripción general
+<p align="center">
+  <img src="docs/readme/vitrina.webp" alt="Re:Subnetting en escritorio y en teléfono: resultados en modo automático y constructor de la máscara en binario" width="100%">
+</p>
 
-**Re:Subnetting** es una herramienta académica diseñada para estudiantes y entusiastas de redes de computadoras. Permite resolver ejercicios de división de subredes IPv4 desde cero, practicar la manipulación de bits en la máscara de subred, visualizar rangos de direcciones en tiempo real y autoevaluar los resultados obtenidos.
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
-El sistema es un sitio estático (HTML, CSS y JavaScript puro, sin servidor ni cuentas de usuario), listo para publicarse en GitHub Pages, ofreciendo una interfaz oscura de alto contraste (*Dark Mode*) optimizada tanto para el estudio en pantalla como para la exportación limpia a documentos PDF.
+## ✨ Lo que lo hace especial
 
----
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Modos de operación
+### 🧮 Dos modos, un mismo ejercicio
+En **Manual** escribes tus cálculos y los compruebas; en **Automático** la app los resuelve y te explica el procedimiento paso a paso.
 
-El laboratorio cuenta con un selector global en la parte superior que cambia el comportamiento de toda la interfaz:
+</td>
+<td width="50%" valign="top">
 
-1. **Modo Manual (Práctica y Autoevaluación):**
-   * El usuario ingresa sus propios cálculos (Clase, MSA, NTS, NTSU, NTH, NTHU, NBT) y responde las preguntas del cuestionario.
-   * Al presionar **"Comprobar respuestas"**, el sistema evalúa cada campo de forma independiente, resaltando en **verde** los aciertos y en **rojo** los errores, mostrando un desglose detallado de calificación (`Clase 1/1`, `Cálculos 6/6`, `Preguntas 4/4`).
-2. **Modo Automático (Resolución y Estudio):**
-   * Calcula instantáneamente todos los parámetros de red conforme se escriben los datos.
-   * Despliega un **procedimiento paso a paso** explicando la lógica matemática detrás de la clase detectada, los bits prestados, el salto de red y los hosts disponibles.
+### ✅ Autoevaluación al instante
+«Comprobar respuestas» marca cada campo en **verde** o **rojo** y da el desglose: clase 1/1, cálculos 6/6 y preguntas 4/4.
 
----
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-## Desglose de módulos del laboratorio
+### 🔢 Máscara en binario interactiva
+Los 32 bits en 4 octetos con sus pesos (128…1). Enciende los bits de subred y mira cómo cambian el valor decimal y el prefijo `/n`.
 
-La aplicación está dividida en **6 secciones secuenciales** que guían el flujo de resolución de cualquier problema de redes:
+</td>
+<td width="50%" valign="top">
 
-### 01. Datos del problema
-Permite configurar la dirección IPv4 base (con validación estricta de octetos y rechazo automático de clases D/E o primer octeto en `0`) y elegir entre **4 modalidades de cálculo**:
-* **Subredes útiles (`NSU`):** Calcula los bits mínimos necesarios para cubrir las subredes solicitadas, conservando al menos 2 bits para hosts.
-* **Hosts útiles (`NHU`):** Reserva los bits de host necesarios por subred y asigna el resto a subredes.
-* **Ambos (`NSU + NHU`):** Verifica matemáticamente si ambos requisitos caben simultáneamente dentro de la porción de host de la clase IP.
-* **Notación CIDR (`/n`):** Analiza directamente una longitud de prefijo específica (ej. `/26`, `/28`) sobre la clase correspondiente.
+### 📄 Modo Examen sobre tu PDF
+Carga la hoja de ejercicios, resuelve cada problema y descarga **la misma hoja** con tus respuestas y el procedimiento escritos encima.
 
-### 02. Tabla de clases IP
-Tabla de referencia rápida integrada con los rangos del primer octeto (`1–127` Clase A, `128–191` Clase B, `192–223` Clase C, además de D y E) y sus respectivas Máscaras por Defecto (**MSD**).
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-### 03. Lo que pide el ejercicio
-* En **Modo Manual**, al seleccionar la clase IP se autocompleta la **MSD** como ayuda visual, dejando los 7 parámetros restantes listos para resolver.
-* En **Modo Automático**, presenta tarjetas de resultados destacando la **MSA** y los **NBT**, acompañadas de la guía paso a paso.
+### 📋 Copiar con un clic
+Haz clic en una red, una difusión, un rango o la máscara construida y se copia al portapapeles con el aviso «¡Copiado!».
 
-### 04. Parte práctica: Máscara en binario y Calculadora $2^n$
-* **Constructor de máscara interactivo:** Muestra los 32 bits divididos en 4 octetos con sus pesos binarios (`128, 64, 32, 16, 8, 4, 2, 1`). Los bits de red por defecto están bloqueados y el estudiante puede encender o apagar los bits disponibles para ver cómo cambia el valor decimal de cada octeto y el prefijo CIDR en tiempo real.
-* **Calculadora rápida $2^n$:** Widget integrado que calcula al instante el total de combinaciones ($2^n$) y el total útil ($2^n - 2$) para cualquier exponente entre `0` y `30`.
+</td>
+<td width="50%" valign="top">
 
-### 05. Tabla de direcciones dinámica (Copiado a 1 clic)
-Genera automáticamente el desglose de subredes con su número de índice, dirección de red, dirección de difusión (*Broadcast*), rango de hosts, direcciones asignables y estado (**Útil** o **Reservada**).
-* **Controles de filtrado:** Permite elegir en qué subred iniciar, cuántas filas generar y filtrar para mostrar **únicamente subredes útiles**.
-* **Copiado instantáneo al portapapeles:** Al hacer **1 clic** sobre cualquier dirección IP, rango de hosts o máscara construida, el valor se copia automáticamente al portapapeles mostrando una confirmación visual (`¡Copiado!`), agilizando el llenado del cuestionario.
+### 🖨️ Impresión limpia
+«Imprimir / Guardar PDF» quita botones y controles, pasa a fondo blanco y deja en la tabla solo las subredes de las preguntas.
 
-### 06. Cuestionario dinámico
-Genera 4 preguntas específicas sobre subredes útiles personalizables (rango de hosts, dirección de red, broadcast y direcciones asignables), ajustando dinámicamente el límite máximo permitido según el total de subredes útiles (`NTSU`) del ejercicio activo.
+</td>
+</tr>
+</table>
 
----
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
-## Características adicionales
+## 🧭 Qué puedes resolver
 
-* **Exportación inteligente a PDF (`@media print`):**
-  * Al hacer clic en **"Imprimir / Guardar PDF"**, la hoja de estilos oculta la barra superior, botones y controles, adaptando el diseño a fondo blanco sobre papel A4.
-  * Además, filtra automáticamente la **Tabla de direcciones (Sección 05)** para imprimir **exclusivamente** las subredes que fueron consultadas en las preguntas de la Sección 06, evitando generar decenas de páginas innecesarias.
+| Tipo de ejercicio | Datos | Qué calcula |
+| :--- | :--- | :--- |
+| **Subredes útiles (NSU)** | IP y NSU | Los bits mínimos de subred, conservando al menos 2 bits para hosts |
+| **Hosts útiles (NHU)** | IP y NHU | Los bits de host necesarios; el resto se usa para subredes |
+| **Ambos (NSU + NHU)** | IP, NSU y NHU | Si los dos requisitos caben a la vez en la clase, o avisa de que no hay máscara válida |
+| **Notación CIDR (/n)** | IP y prefijo | La máscara equivalente y la distribución de subredes y hosts (de `/clase` a `/30`) |
 
----
+Y con cualquiera de ellos obtienes:
 
-## Fórmulas implementadas
+| Resultado | Dónde |
+| :--- | :--- |
+| Clase, MSD, MSA, NTS, NTSU, NTH, NTHU y NBT | Sección 03 · tarjetas de resultados |
+| Procedimiento explicado en 7 pasos | Sección 03 · modo automático |
+| Máscara en binario y calculadora 2ⁿ | Sección 04 |
+| Tabla de subredes (red, difusión, rango, asignables, estado) | Sección 05 |
+| Cuatro preguntas sobre subredes útiles concretas | Sección 06 |
+| Hoja de examen PDF rellenada con respuestas y procedimiento | Modo Examen |
 
-El motor de cálculo en `app.js` aplica la convención académica estándar (**RFC 950**, excluyendo la subred cero y la subred de broadcast):
+<details>
+<summary><b>📚 Ver la lista completa de funciones</b></summary>
 
-| Parámetro | Sigla | Fórmula |
-| :--- | :---: | :--- |
-| **No. Total de Subredes** | `NTS` | $2^{\text{NBT}}$ |
-| **No. Total de Subredes Útiles** | `NTSU` | $2^{\text{NBT}} - 2$ |
-| **No. Total de Hosts** | `NTH` | $2^{\text{Bits de Host}}$ |
-| **No. Total de Hosts Útiles** | `NTHU` | $2^{\text{Bits de Host}} - 2$ |
-| **Salto de red (Bloque)** | `Salto` | $2^{\text{Bits de Host}}$ |
+<br>
 
----
+**01 · Datos del problema**
+- Validación de la IP: cuatro octetos entre 0 y 255, primer octeto distinto de 0, y aviso si es de clase D o E.
+- Cuatro tipos de ejercicio: NSU, NHU, Ambos y CIDR, con un texto que explica qué hará cada uno.
+- Botón «Cargar ejemplo» con un ejercicio listo para practicar (192.10.10.0, 14 subredes).
 
-## Estructura del repositorio
+**02 · Tabla de clases IP**
+- Referencia de las clases A a E con su primer octeto, su máscara por defecto y su uso.
+
+**03 · Lo que pide el ejercicio**
+- En manual, al elegir la clase se rellena la MSD como ayuda; los otros siete campos quedan para ti.
+- En automático, tarjetas con todos los resultados (la MSA y el NBT destacados) y el procedimiento paso a paso.
+
+**04 · Parte práctica**
+- Constructor de la máscara bit a bit: los bits de la clase quedan fijos y el resto se puede encender o apagar.
+- Muestra la máscara que estás construyendo, su prefijo actual y el prefijo esperado según el ejercicio.
+- Calculadora rápida de 2ⁿ y 2ⁿ − 2 para exponentes de 0 a 30.
+
+**05 · Tabla de direcciones**
+- Elige la subred inicial, cuántas filas mostrar y si quieres ver solo las subredes útiles.
+- Cada subred indica si es **Útil** o **Reservada** (subred cero y subred de todos unos).
+
+**06 · Preguntas**
+- Cuatro preguntas: rango de hosts, número de subred, difusión y direcciones asignables.
+- El número de subred de cada pregunta se limita al total de subredes útiles del ejercicio.
+- «Comprobar respuestas» evalúa cada campo por separado; la MSD es informativa y no cuenta.
+
+**Modo Examen**
+- Lee la hoja PDF y detecta cada «Problema N» con su IP, el tipo de ejercicio y las cuatro preguntas.
+- Navega entre problemas, guarda cada uno y recupera lo guardado si cierras la pestaña (se guarda en tu navegador).
+- Escribe nombre, grupo y fecha en la portada, y las respuestas y el procedimiento (con su tabla) en cada problema.
+- Coloca el texto a partir de las etiquetas impresas en la hoja, con ajuste fino horizontal y vertical y vista previa.
+- Funciona con hojas que usan las mismas etiquetas que espera la app («Clase:», «Máscara de subred (adaptada):», «1. ¿…», «Muestre aquí su procedimiento»…).
+
+**Impresión**
+- Oculta la barra superior, los botones y los controles, y adapta el diseño a papel.
+- En la tabla deja solo las subredes que aparecen en las preguntas, y propone un nombre de archivo con la IP y el modo.
+
+</details>
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
+## 📄 Modo Examen
+
+<p align="center">
+  <img src="docs/readme/modo-examen.webp" alt="Modo Examen: el laboratorio con los problemas cargados y la hoja PDF completada con respuestas y procedimiento" width="100%">
+</p>
+
+1. Pulsa **Cargar PDF Examen** y elige la hoja de ejercicios.
+2. Escribe tu nombre, grupo y fecha, y elige un problema: sus datos pasan solos al laboratorio.
+3. Resuélvelo (en manual o en automático) y pulsa **Guardar en el examen**. Repite con cada problema.
+4. Revisa con **Vista previa** y pulsa **Descargar PDF completado**.
+
+> [!NOTE]
+> El Modo Examen carga dos librerías de PDF desde internet, así que necesita conexión. Todo lo demás funciona en el navegador sin enviar datos a ningún servidor.
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
+## 🚀 Empezar
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🌐 Úsalo en línea
+Abre **[darkhmdda.github.io/Re-Subnetting](https://darkhmdda.github.io/Re-Subnetting/)** en cualquier navegador moderno, en computadora o en el teléfono. No hace falta cuenta ni instalación.
+
+</td>
+<td width="50%" valign="top">
+
+### 💾 Úsalo sin conexión
+Descarga el proyecto con **Code → Download ZIP**, descomprímelo y abre `index.html`. Todo funciona sin internet salvo el Modo Examen.
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>🛠️ Desarrollo</b></summary>
+
+<br>
+
+No hay dependencias que instalar ni paso de compilación: es HTML, CSS y JavaScript puros.
+
+```bash
+git clone https://github.com/darkhmdda/Re-Subnetting.git
+```
+
+```bash
+cd Re-Subnetting
+```
+
+```bash
+python3 -m http.server 8000
+```
+
+Después abre `http://localhost:8000`. Puedes usar cualquier otro servidor estático.
+
+**Estructura**
 
 ```text
 Re-Subnetting/
-├── index.html      # Estructura semántica del laboratorio (Secciones 01 a 06) y accesibilidad ARIA
-├── styles.css      # Sistema de diseño oscuro, responsive design y reglas de impresión A4
-├── app.js          # Motor matemático IPv4, validación de respuestas, tabla dinámica y Modo Examen
-├── logo.png        # Logotipo principal de la aplicación
-├── favicon.png     # Icono de la pestaña del navegador
-└── .nojekyll       # Indica a GitHub Pages que sirva los archivos tal cual
+├── index.html     # Secciones 01–06, Modo Examen y accesibilidad
+├── styles.css     # Tema oscuro, diseño adaptable y reglas de impresión
+├── app.js         # Cálculo IPv4, comprobación, tabla, preguntas y Modo Examen
+├── logo.png       # Logotipo
+├── favicon.png    # Icono de la pestaña
+├── .nojekyll      # Publica los archivos tal cual en GitHub Pages
+└── docs/readme/   # Imágenes de este README
 ```
 
----
+**Fórmulas** (convención académica de RFC 950: se excluyen la subred cero y la de todos unos)
 
-## Publicar en GitHub Pages
+| Parámetro | Sigla | Fórmula |
+| :--- | :---: | :--- |
+| No. total de subredes | `NTS` | 2<sup>NBT</sup> |
+| No. total de subredes útiles | `NTSU` | 2<sup>NBT</sup> − 2 |
+| No. total de hosts | `NTH` | 2<sup>bits de host</sup> |
+| No. total de hosts útiles | `NTHU` | 2<sup>bits de host</sup> − 2 |
+| Salto de red | — | 2<sup>bits de host</sup> |
 
-1. En el repositorio ve a **Settings → Pages**.
-2. En **Build and deployment → Source** elige **Deploy from a branch**.
-3. Selecciona la rama `main` y la carpeta `/ (root)`, y pulsa **Save**.
-4. En uno o dos minutos la página estará en `https://<usuario>.github.io/Re-Subnetting/`.
+**Publicar en GitHub Pages:** Settings → Pages → *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
 
----
+</details>
 
-## Modo Examen (PDF)
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
-Con **Cargar PDF Examen** se sube la hoja `Ejercicios_Subredes_Alumnos.pdf`; la app detecta los 15 problemas (IP, tipo de ejercicio y las 4 preguntas), los carga uno a uno en el laboratorio y, con **Guardar en el examen**, conserva las respuestas y el procedimiento. **Descargar PDF completado** escribe todo sobre la hoja original. Las posiciones se calculan a partir de las etiquetas impresas del PDF y hay un ajuste fino (X/Y) y vista previa. Usa PDF.js y pdf-lib desde CDN, por lo que requiere internet. El avance se guarda en el navegador (`localStorage`).
+## 🎨 Identidad visual
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-oscuro.png">
+    <img src="docs/readme/logo-claro.png" alt="Logotipo de Re:Subnetting" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="docs/readme/colores.svg" alt="Paleta: naranja primario #F07828, naranja claro #FFAD62, carbón #17191F, grafito #22252D, verde #65C784 y coral #FF7777" width="100%">
+</p>
+
+Un «Re:» con serifa en naranja junto a «Subnetting», sobre un tema oscuro de carbón y grafito. El naranja marca lo importante (la MSA, el NBT, los bits que tomas); el verde y el coral solo aparecen al comprobar respuestas.
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
+## 📜 Licencia
+
+Este proyecto todavía no tiene una licencia definida. Mientras no se agregue un archivo `LICENSE`, el código está protegido por derechos de autor y no se concede permiso para reutilizarlo, aunque puedes usar la app en línea libremente.
+
+<br>
+
+<div align="center">
+
+<img src="favicon.png" alt="Re:" width="64">
+
+**Re:Subnetting** · porque cada bit cuenta, y cada subred también.
+
+<sub>Las capturas usan datos inventados: direcciones de ejemplo, un examen de demostración generado por código y la alumna ficticia «Valeria Torres».</sub>
+
+</div>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 28" width="1280" height="28" role="img" aria-label="Separador">
+<style>
+.pkt{animation:go 5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes go{from{transform:translateX(0)}to{transform:translateX(1000px)}}
+.node{animation:ping 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.n2{animation-delay:2.5s}
+@keyframes ping{0%,100%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.pkt,.node{animation:none}.pkt{display:none}}
+</style>
+<defs>
+<linearGradient id="ln" x1="0" x2="1">
+<stop offset="0" stop-color="#8b93a1" stop-opacity="0"/>
+<stop offset=".18" stop-color="#8b93a1" stop-opacity=".6"/>
+<stop offset=".35" stop-color="#f07828"/>
+<stop offset=".65" stop-color="#f07828"/>
+<stop offset=".82" stop-color="#8b93a1" stop-opacity=".6"/>
+<stop offset="1" stop-color="#8b93a1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="tail" x1="0" x2="1">
+<stop offset="0" stop-color="#ffd2a3" stop-opacity="0"/>
+<stop offset="1" stop-color="#ffd2a3"/>
+</linearGradient>
+</defs>
+<rect x="0" y="13.0" width="1280" height="2" fill="url(#ln)"/>
+<circle class="node" cx="140" cy="14.0" r="4" fill="#f07828"/>
+<circle class="node n2" cx="640.0" cy="14.0" r="5" fill="#ffad62"/>
+<circle class="node" cx="1140" cy="14.0" r="4" fill="#f07828"/>
+<g class="pkt"><rect x="80" y="12.0" width="70" height="4" rx="2" fill="url(#tail)"/><rect x="146" y="10.0" width="12" height="8" rx="2" fill="#ffd2a3"/></g>
+</svg>
