@@ -5,6 +5,7 @@
 - No crees ramas ni pull requests, y no pidas confirmación para publicar: subir a `main` está autorizado.
 - Sí pregunta antes de algo que no se pueda deshacer (reescribir el historial, `git push --force`, borrar archivos del usuario).
 - Responde y escribe los mensajes de commit en español.
+- No actualices el README con cada cambio. Espera a que una tanda de cambios esté terminada y entonces actualízalo una sola vez, o cuando el usuario lo pida.
 
 ## Privacidad
 - No pongas datos personales del autor en el código, el README ni la licencia. Para ejemplos usa datos inventados.
